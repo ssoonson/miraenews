@@ -213,6 +213,19 @@ details.q summary{cursor:pointer;font-weight:700;list-style:none;display:flex;ju
 details.q summary::-webkit-details-marker{display:none}
 details.q p{color:var(--muted);margin:8px 0 0}
 
+
+/* QR to open the page on a phone */
+.top-head{display:flex;align-items:flex-start;justify-content:space-between;gap:28px}
+.top-head .intro{min-width:0}
+.qr{flex:none;display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:14px 18px 14px 14px}
+.qr .tile{background:#FFFFFF;border-radius:10px;padding:8px;line-height:0}
+.qr-code{display:block;width:124px;height:124px}
+.qr b{display:block;font-size:16px;font-weight:700}
+.qr span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.qr code{display:block;font-family:var(--font);font-size:13px;color:var(--c-ink);margin-top:8px;user-select:all;white-space:nowrap}
+@media (max-width:999px){ .qr{flex-direction:column;align-items:flex-start;gap:8px;padding:12px} .qr-code{width:96px;height:96px} .qr code{display:none} }
+@media (max-width:760px){ .qr{display:none} }
+
 /* bottom announcement */
 .announce{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px)}
 .announce .wrap{display:flex;align-items:center;gap:14px;min-height:66px;padding-block:9px}
@@ -316,9 +329,17 @@ details.q p{color:var(--muted);margin:8px 0 0}
 </head>
 <body>
 <header class="wrap top">
-  <h1 class="dest">미래 뉴스<b>행</b></h1>
-  <p class="sub">지속가능한 발전 수업 동기유발용 30초 모션그래픽 영상. 역을 하나씩 지나며 따라 만들어요.</p>
-  <p class="by">명진초등학교 교사 손우재</p>
+  <div class="top-head">
+    <div class="intro">
+      <h1 class="dest">미래 뉴스<b>행</b></h1>
+      <p class="sub">지속가능한 발전 수업 동기유발용 30초 모션그래픽 영상. 역을 하나씩 지나며 따라 만들어요.</p>
+      <p class="by">명진초등학교 교사 손우재</p>
+    </div>
+    <aside class="qr" aria-label="휴대폰으로 열기">
+      <div class="tile"><svg class="qr-code" viewBox="0 0 29 29" role="img" aria-label="미래 뉴스행 페이지 QR 코드" shape-rendering="crispEdges"><path fill="#1F2633" d="M0 0h7v1h-7zM11 0h1v1h-1zM13 0h1v1h-1zM18 0h3v1h-3zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h10v1h-10zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h4v1h-4zM14 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM15 3h4v1h-4zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h3v1h-3zM16 4h5v1h-5zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h3v1h-3zM12 5h1v1h-1zM15 5h3v1h-3zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h2v1h-2zM16 7h1v1h-1zM18 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM12 8h1v1h-1zM15 8h3v1h-3zM19 8h1v1h-1zM22 8h5v1h-5zM0 9h1v1h-1zM7 9h5v1h-5zM13 9h1v1h-1zM16 9h9v1h-9zM28 9h1v1h-1zM2 10h5v1h-5zM12 10h5v1h-5zM18 10h1v1h-1zM22 10h2v1h-2zM0 11h5v1h-5zM7 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM15 11h2v1h-2zM20 11h4v1h-4zM25 11h1v1h-1zM27 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h8v1h-8zM14 12h2v1h-2zM17 12h1v1h-1zM20 12h1v1h-1zM25 12h2v1h-2zM0 13h5v1h-5zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM16 13h5v1h-5zM22 13h3v1h-3zM28 13h1v1h-1zM5 14h3v1h-3zM10 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM20 14h2v1h-2zM23 14h1v1h-1zM25 14h2v1h-2zM2 15h2v1h-2zM5 15h1v1h-1zM9 15h2v1h-2zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM22 15h2v1h-2zM27 15h1v1h-1zM0 16h1v1h-1zM5 16h2v1h-2zM9 16h4v1h-4zM17 16h3v1h-3zM25 16h2v1h-2zM0 17h2v1h-2zM3 17h2v1h-2zM7 17h5v1h-5zM13 17h2v1h-2zM16 17h9v1h-9zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM3 18h4v1h-4zM9 18h1v1h-1zM11 18h1v1h-1zM13 18h5v1h-5zM20 18h1v1h-1zM22 18h2v1h-2zM26 18h1v1h-1zM0 19h1v1h-1zM3 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM12 19h2v1h-2zM15 19h2v1h-2zM19 19h2v1h-2zM22 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM2 20h5v1h-5zM9 20h1v1h-1zM11 20h1v1h-1zM14 20h2v1h-2zM17 20h1v1h-1zM20 20h5v1h-5zM26 20h3v1h-3zM8 21h5v1h-5zM16 21h3v1h-3zM20 21h1v1h-1zM24 21h5v1h-5zM0 22h7v1h-7zM9 22h3v1h-3zM15 22h2v1h-2zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM11 23h1v1h-1zM14 23h2v1h-2zM19 23h2v1h-2zM24 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h2v1h-2zM11 24h2v1h-2zM15 24h1v1h-1zM17 24h1v1h-1zM20 24h5v1h-5zM26 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h3v1h-3zM14 25h1v1h-1zM16 25h3v1h-3zM20 25h1v1h-1zM23 25h1v1h-1zM25 25h4v1h-4zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM14 26h2v1h-2zM18 26h10v1h-10zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM13 27h2v1h-2zM20 27h1v1h-1zM22 27h2v1h-2zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM15 28h3v1h-3zM21 28h2v1h-2zM24 28h3v1h-3z"/></svg></div>
+      <div><b>휴대폰으로 열기</b><span>카메라로 찍어 접속해요</span><code>ssoonson.github.io/miraenews</code></div>
+    </aside>
+  </div>
 
   <nav class="launch" aria-label="바로 가기">
     <a class="materials" href="https://drive.google.com/drive/folders/1KCl79fao7V1V56vzs4rilYQrpiSwb4Z-?usp=sharing" target="_blank" rel="noopener"><b>사전 자료 폴더</b><small>연수 자료 내려받기 · Google Drive</small></a>
