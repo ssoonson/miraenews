@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>미래 뉴스행 따라 하기</title>
+<meta name="description" content="Gemini, Google AI Studio, Claude로 지속가능한 발전 수업 동기유발용 30초 미래 뉴스 모션그래픽 영상을 만드는 교사 연수 따라 하기 페이지">
+<meta name="author" content="명진초등학교 교사 손우재">
+<meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13171D" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="미래 뉴스행 따라 하기">
+<meta property="og:description" content="AI로 만드는 30초 미래 뉴스 · 교사 연수 실습 안내">
+<meta property="og:image" content="https://ssoonson.github.io/miraenews/og-image.png">
+<meta property="og:url" content="https://ssoonson.github.io/miraenews/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+/* base reset for a standalone page */
+html{color-scheme:light}
+:root{padding-top:env(safe-area-inset-top,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: a single metro line runs down the page; each step is a station, tools are transfers. Wide screens add a line diagram at the left. */
+:root{
+  --bg:#F4F6F8; --surface:#FFFFFF; --ink:#1F2633; --muted:#5C6573; --hair:#DDE2E8; --track:#D5DBE3;
+  --g:#FF7A45; --g-ink:#C2410C; --g-soft:#FFF1EA; --g-on:#1F2633;
+  --a:#6A994E; --a-ink:#4C7535; --a-soft:#EEF5EA; --a-on:#FFFFFF;
+  --c:#2A8C8C; --c-ink:#1F6E6E; --c-soft:#E6F3F3; --c-on:#FFFFFF;
+  --warn:#C2410C; --warn-soft:#FDEBE3;
+  --font:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --rail:28px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#13171D; --surface:#1B2028; --ink:#E8ECF1; --muted:#A0A8B4; --hair:#2A313B; --track:#38404B;
+  --g:#FF8A57; --g-ink:#FF9E73; --g-soft:#2A1E18; --g-on:#13171D;
+  --a:#7DB35F; --a-ink:#9AC97F; --a-soft:#1A2618; --a-on:#13171D;
+  --c:#3FB0AF; --c-ink:#6CCBCA; --c-soft:#14262A; --c-on:#13171D;
+  --warn:#FF9E73; --warn-soft:#2E1C16; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#13171D; --surface:#1B2028; --ink:#E8ECF1; --muted:#A0A8B4; --hair:#2A313B; --track:#38404B;
+  --g:#FF8A57; --g-ink:#FF9E73; --g-soft:#2A1E18; --g-on:#13171D;
+  --a:#7DB35F; --a-ink:#9AC97F; --a-soft:#1A2618; --a-on:#13171D;
+  --c:#3FB0AF; --c-ink:#6CCBCA; --c-soft:#14262A; --c-on:#13171D;
+  --warn:#FF9E73; --warn-soft:#2E1C16; color-scheme:dark; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+::selection{background:color-mix(in srgb,var(--c) 30%,transparent)}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:8px}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-0.02em;line-height:1.25;text-wrap:balance}
+p{margin:0 0 10px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.muted{color:var(--muted)}
+
+/* ---------- top ---------- */
+.top{padding-block:40px 28px}
+.dest{font-size:clamp(38px,7vw,60px);font-weight:700;letter-spacing:-0.04em;line-height:1.05}
+.dest b{color:var(--c-ink);font-weight:700}
+.sub{font-size:19px;color:var(--muted);margin-top:12px;max-width:36em}
+.by{font-size:15px;font-weight:500;margin-top:6px}
+.launch{display:grid;grid-template-columns:1.25fr repeat(3,1fr);gap:12px;margin-top:26px}
+.launch a{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:14px 16px;position:relative;transition:border-color .15s,transform .15s}
+.launch a:hover{border-color:var(--k,var(--ink));transform:translateY(-1px)}
+.launch a::after{content:"";position:absolute;right:14px;top:16px;width:9px;height:9px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:rotate(45deg)}
+.launch b{font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px}
+.launch small{font-size:13.5px;color:var(--muted)}
+.launch .swatch{width:12px;height:12px;border-radius:50%;background:var(--k);flex:none}
+.launch .materials{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.launch .materials small{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.launch .materials::after{border-color:var(--bg)}
+
+/* 40-minute timeline */
+.clock{margin-top:30px}
+.clock ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:5fr 12fr 5fr 13fr 5fr}
+.clock li{position:relative;padding-top:26px;min-width:0}
+.clock li::before{content:"";position:absolute;left:0;right:0;top:8px;height:8px;background:var(--k)}
+.clock li::after{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--k);box-sizing:border-box}
+.clock .t{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.clock .n{display:block;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.clock .end{position:absolute;right:0;top:-2px;font-size:13px;font-weight:700;color:var(--muted)}
+.clock .sm{display:none}
+
+/* route map (narrow screens) */
+.map{margin-top:28px}
+.map ol{list-style:none;margin:0;padding:0;display:flex}
+.map li{flex:1;position:relative;min-width:0}
+.map li::before{content:"";position:absolute;top:13px;left:50%;right:-50%;height:7px;background:var(--track)}
+.map li:last-child::before{display:none}
+.map li.fill::before{background:var(--k)}
+.map a{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;position:relative;z-index:1}
+.map .node{width:32px;height:32px;border-radius:50%;background:var(--bg);border:4px solid var(--k);display:grid;place-items:center;font-size:10.5px;font-weight:700;color:var(--k-ink,var(--k));transition:background .3s,transform .3s}
+.map li.done .node{background:var(--k);color:var(--k-on)}
+.map li.now .node{transform:scale(1.18);box-shadow:0 0 0 5px color-mix(in srgb,var(--k) 25%,transparent)}
+.map li.end .node{border-width:10px}
+.map li.end.done .node{background:var(--k)}
+.map .lbl{font-size:11.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+
+/* ---------- layout ---------- */
+.layout{display:block}
+.side{display:none}
+main{min-width:0;max-width:780px;margin:0 auto}
+section.block{padding-block:30px 6px}
+.sign{display:flex;align-items:center;gap:12px;margin-bottom:10px;min-height:34px}
+.no{display:inline-grid;place-items:center;min-width:46px;height:30px;padding:0 9px;border-radius:8px;background:var(--k);color:var(--k-on);font-weight:700;font-size:15px;flex:none;font-variant-numeric:tabular-nums}
+.sign h2{font-size:clamp(22px,3.2vw,27px)}
+
+.checks{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.checks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;background:var(--surface);border:1px solid var(--hair);border-radius:12px;padding:12px 14px;height:100%}
+.checks input{width:20px;height:20px;margin-top:3px;accent-color:var(--a);flex:none}
+.checks b{display:block;font-weight:700}
+.checks small{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+.fit{margin-top:16px;background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:16px 18px}
+.fit summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.fit summary::-webkit-details-marker{display:none}
+.fit summary::after,details.q summary::after{content:"";width:9px;height:9px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);margin-top:6px;flex:none;transition:transform .2s}
+.fit[open] summary::after,details.q[open] summary::after{transform:rotate(-135deg);margin-top:10px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.fields .full{grid-column:1/-1}
+.fields label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14.5px}
+.fields input,.fields textarea{font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--track);border-radius:10px;padding:9px 12px}
+.fields textarea{min-height:66px;resize:vertical}
+.linkbtn{background:none;border:none;padding:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:14px;margin-top:10px}
+
+/* the line */
+.line{position:relative;padding-left:calc(var(--rail) + 34px);margin-top:26px}
+.seg{position:relative}
+.seg::before,.seg .fillbar{content:"";position:absolute;left:calc(-34px - 6px);top:0;width:12px;border-radius:6px;background:var(--k)}
+.seg::before{bottom:0;opacity:.22}
+.seg .fillbar{height:0;transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.station{position:relative;padding-block:28px 26px}
+.station .dot{position:absolute;left:calc(-34px - 17px);top:28px;width:34px;height:34px;border-radius:50%;background:var(--bg);border:6px solid var(--k);z-index:2;transition:background .3s}
+.station.done .dot{background:var(--k)}
+.station.done .dot::after{content:"";position:absolute;left:7px;top:3px;width:7px;height:12px;border:solid var(--k-on);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.station .say{color:var(--muted);margin-bottom:12px}
+.station .say a{color:var(--k-ink);font-weight:700}
+
+.prompt{border:2px solid var(--k);border-radius:14px;overflow:hidden;margin:12px 0;background:var(--surface)}
+.prompt .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--k);color:var(--k-on);padding:7px 7px 7px 16px;font-size:14px;font-weight:700}
+.prompt pre{margin:0;padding:16px 20px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--font);font-size:16px;line-height:1.75}
+.prompt.long pre{font-size:14.5px;max-height:400px;overflow:auto}
+.copy{display:inline-flex;align-items:center;gap:7px;border:none;border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;padding:7px 15px;transition:transform .15s}
+.copy svg{width:17px;height:17px}
+.copy:active{transform:scale(.95)}
+.copy.ok{background:var(--ink);color:var(--bg)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.chip{display:inline-flex;align-items:center;border:2px solid var(--k);color:var(--k-ink);border-radius:999px;padding:2px 12px;font-weight:700;font-size:14.5px;background:var(--surface)}
+.hint{display:flex;gap:10px;color:var(--muted);font-size:15.5px;margin:8px 0 0}
+.hint svg{flex:none;width:19px;height:19px;margin-top:3px;color:var(--k-ink)}
+.warn{display:flex;gap:10px;align-items:center;background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:11px 16px;font-weight:700;font-size:15.5px;margin-top:12px}
+.warn svg{flex:none;width:21px;height:21px}
+.steps{list-style:none;padding:0;margin:8px 0 0;counter-reset:m}
+.steps li{position:relative;padding:0 0 10px 38px}
+.steps li::before{counter-increment:m;content:counter(m);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;border:2px solid var(--k);color:var(--k-ink);font-weight:700;font-size:13px;display:grid;place-items:center}
+.steps b{font-weight:700}
+
+/* screenshots */
+.shots{display:grid;gap:14px;margin:14px 0 4px}
+.shots.two{grid-template-columns:1fr 1fr}
+.shots.nw{grid-template-columns:2fr 3fr;align-items:start}
+.shot{margin:0;min-width:0;position:relative}
+.shot button{display:block;width:100%;padding:0;border:1px solid var(--hair);border-radius:12px;overflow:hidden;background:#fff;position:relative;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto}
+.shot .badge{position:absolute;left:-10px;top:-10px;pointer-events:none;width:30px;height:30px;border-radius:50%;background:var(--k);color:var(--k-on);font-weight:700;font-size:14px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.shot figcaption{font-size:15px;margin-top:8px}
+.shot figcaption b{display:block;font-weight:700}
+.shot figcaption span{color:var(--muted);font-size:14px}
+
+.arrive{margin-top:16px;display:inline-flex;align-items:center;gap:9px;border:2px solid var(--k);background:var(--surface);color:var(--k-ink);border-radius:999px;padding:8px 20px 8px 14px;font-weight:700;font-size:15.5px;transition:background .2s,color .2s}
+.arrive .box{width:20px;height:20px;border-radius:50%;border:2px solid currentColor;position:relative}
+.station.done .arrive{background:var(--k);color:var(--k-on);border-color:var(--k)}
+.station.done .arrive .box::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+
+/* transfers */
+.xfer{position:relative;margin-block:6px;padding:22px;border-radius:16px;background:var(--k-soft)}
+.xfer .ring{position:absolute;left:calc(-34px - 21px);top:24px;width:42px;height:42px;border-radius:50%;background:var(--bg);border:6px solid var(--from);box-shadow:0 0 0 4px var(--bg),0 0 0 10px var(--k);z-index:2}
+.xfer h2{font-size:21px;color:var(--k-ink)}
+.xfer p{margin:6px 0 0}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--k);color:var(--k-on);text-decoration:none;font-weight:700;border-radius:999px;padding:9px 18px;font-size:15.5px}
+.go svg{width:16px;height:16px}
+.ticket{display:grid;grid-template-columns:1fr auto;margin-top:14px;background:var(--surface);border-radius:14px;box-shadow:0 6px 16px rgba(20,30,50,.10)}
+.ticket .main{padding:16px 20px;border-right:2px dashed var(--track);min-width:0}
+.ticket .main b.t{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:6px}
+.ticket ul{list-style:none;margin:0;padding:0}
+.ticket li{display:flex;align-items:center;gap:10px;padding:5px 0;font-weight:700}
+.ticket li .from{font-size:12px;font-weight:500;color:var(--muted)}
+.ticket li .st{margin-left:auto;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;border:2px solid var(--track);color:var(--muted);transform:rotate(-4deg)}
+.ticket li.got .st{border-color:var(--c);color:var(--c-ink)}
+.ticket .stub{display:grid;place-items:center;padding:14px 20px;text-align:center}
+.ticket .stub b{display:block;font-size:30px;font-weight:700;color:var(--c-ink);line-height:1;font-variant-numeric:tabular-nums}
+.ticket .stub span{font-size:12px;color:var(--muted);font-weight:700}
+
+.terminal{position:relative;margin-top:10px;padding:28px 24px;border-radius:18px;background:var(--c);color:var(--c-on)}
+.terminal .ring{position:absolute;left:calc(-34px - 23px);top:30px;width:46px;height:46px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px var(--bg);z-index:2}
+.terminal .ring::after{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--bg)}
+.terminal h2{font-size:clamp(24px,4vw,32px)}
+.terminal ul{margin:12px 0 0;padding-left:20px}
+.terminal li{margin-bottom:5px}
+
+.help h2{font-size:24px;margin:48px 0 10px}
+details.q{border-top:1px solid var(--hair);padding:13px 0}
+details.q:last-of-type{border-bottom:1px solid var(--hair)}
+details.q summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.q summary::-webkit-details-marker{display:none}
+details.q p{color:var(--muted);margin:8px 0 0}
+
+/* bottom announcement */
+.announce{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px)}
+.announce .wrap{display:flex;align-items:center;gap:14px;min-height:66px;padding-block:9px}
+.announce .k{font-size:12px;font-weight:700;opacity:.7;white-space:nowrap}
+.announce .nm{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.announce .grp{display:flex;align-items:center;gap:9px;min-width:0}
+.announce .no{min-width:40px;height:26px;font-size:13px}
+.announce .nx{opacity:.75}
+.announce .sep{width:26px;height:4px;border-radius:2px;background:currentColor;opacity:.3;flex:none}
+.announce .count{margin-left:auto;font-weight:700;font-size:14px;white-space:nowrap;background:none;border:2px solid color-mix(in srgb,var(--bg) 35%,transparent);color:var(--bg);border-radius:999px;padding:5px 12px;font-variant-numeric:tabular-nums}
+.announce.fin .nx,.announce.fin .sep{display:none}
+
+.toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);opacity:0;background:var(--c);color:var(--c-on);padding:10px 20px;border-radius:999px;font-weight:700;font-size:15px;transition:opacity .25s,transform .25s;pointer-events:none;z-index:40;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.zoom{position:fixed;inset:0;z-index:60;background:rgba(10,14,20,.86);display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+.zoom[hidden]{display:none}
+.zoom img{max-width:min(1400px,100%);max-height:100%;border-radius:10px;background:#fff}
+
+/* wide: line diagram sidebar */
+.side ol{list-style:none;margin:0;padding:0}
+.side li{position:relative}
+.side li::before{content:"";position:absolute;left:12px;top:50%;height:100%;width:6px;background:var(--track);border-radius:3px}
+.side li.fill::before{background:var(--k)}
+.side li:last-child::before{display:none}
+.side a{display:flex;align-items:center;gap:12px;padding:9px 0;text-decoration:none;position:relative;z-index:1}
+.side .nd{width:30px;height:30px;border-radius:50%;border:5px solid var(--k);background:var(--bg);flex:none;transition:background .3s,transform .3s}
+.side li.hub .nd{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--k)}
+.side li.done .nd{background:var(--k)}
+.side li.now .nd{transform:scale(1.15)}
+.side .id{font-weight:700;font-size:13px;color:var(--k-ink,var(--k));min-width:24px;font-variant-numeric:tabular-nums}
+.side .nm{font-size:15px;font-weight:500;color:var(--muted);line-height:1.3}
+.side .tool{display:block;font-size:12px;font-weight:700;color:var(--k-ink,var(--k))}
+.side li.now .nm{color:var(--ink);font-weight:700}
+.side li.end .nd{border-width:9px}
+
+/* screenshots say they can be enlarged */
+.shot button::after{content:"크게 보기";position:absolute;right:8px;bottom:8px;background:rgba(31,38,51,.78);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;pointer-events:none}
+
+/* desktop & tablet landscape: line diagram at the left */
+@media (min-width:1000px){
+  .layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px}
+  .side{display:block;position:sticky;top:24px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;padding:30px 6px 20px 12px}
+  main{margin:0}
+  .map{display:none}
+}
+@media (min-width:1200px){ .layout{grid-template-columns:230px minmax(0,1fr);gap:60px} }
+/* large monitors and projectors: scale the whole page so it does not float in empty space */
+@media (min-width:1600px){ html{zoom:1.12} .side{max-height:calc((100vh - 120px) / 1.12)} }
+@media (min-width:2200px){ html{zoom:1.3} .side{max-height:calc((100vh - 120px) / 1.3)} }
+/* tablet portrait and below: header and content share one centred column */
+@media (max-width:999px){
+  .wrap{max-width:852px}
+  main{max-width:none}
+  .launch{grid-template-columns:repeat(3,1fr)}
+  .launch .materials{grid-column:1/-1}
+}
+/* touch screens: bigger targets */
+@media (pointer:coarse){
+  .copy{padding:10px 18px;font-size:15px}
+  .arrive{padding:11px 22px 11px 16px}
+  .linkbtn{padding:6px 0}
+  .side a,.map a{min-height:44px}
+}
+/* phones held sideways: slimmer bottom bar */
+@media (max-height:500px) and (orientation:landscape){
+  .announce .wrap{min-height:50px;padding-block:5px}
+  body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:760px){
+  .launch{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .launch a{padding:12px}
+  .launch a:not(.materials)::after{display:none}
+  .launch b{font-size:14px;white-space:nowrap;gap:6px}
+  .launch .swatch{width:9px;height:9px}
+  .launch small{font-size:12.5px}
+  .launch .materials{grid-column:1/-1}
+  .checks,.fields{grid-template-columns:1fr}
+  .shots.two,.shots.nw{grid-template-columns:1fr}
+  .map .lbl{display:none}
+  .announce .nx,.announce .sep{display:none}
+}
+@media (max-width:560px){
+  :root{--rail:14px}
+  .line{padding-left:calc(var(--rail) + 26px)}
+  .seg::before,.seg .fillbar{left:calc(-26px - 5px);width:10px}
+  .station .dot{left:calc(-26px - 14px);width:28px;height:28px;border-width:5px}
+  .station.done .dot::after{left:5px;top:2px}
+  .xfer .ring{left:calc(-26px - 17px);width:34px;height:34px}
+  .terminal .ring{left:calc(-26px - 19px);width:38px;height:38px}
+  .clock .n{font-size:12px}
+  .clock .lg{display:none}
+  .clock .sm{display:inline}
+  .clock .end{top:-20px}
+  .ticket{grid-template-columns:1fr}
+  .ticket .main{border-right:none;border-bottom:2px dashed var(--track)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <h1 class="dest">미래 뉴스<b>행</b></h1>
+  <p class="sub">지속가능한 발전 수업 동기유발용 30초 모션그래픽 영상. 역을 하나씩 지나며 따라 만들어요.</p>
+  <p class="by">명진초등학교 교사 손우재</p>
+
+  <nav class="launch" aria-label="바로 가기">
+    <a class="materials" href="https://drive.google.com/drive/folders/1KCl79fao7V1V56vzs4rilYQrpiSwb4Z-?usp=sharing" target="_blank" rel="noopener"><b>사전 자료 폴더</b><small>연수 자료 내려받기 · Google Drive</small></a>
+    <a href="https://gemini.google.com" target="_blank" rel="noopener" style="--k:var(--g)"><b><i class="swatch"></i>Gemini</b><small>대본·음악·자막</small></a>
+    <a href="https://aistudio.google.com" target="_blank" rel="noopener" style="--k:var(--a)"><b><i class="swatch"></i>AI Studio</b><small>목소리</small></a>
+    <a href="https://claude.ai" target="_blank" rel="noopener" style="--k:var(--c)"><b><i class="swatch"></i>Claude</b><small>모션그래픽</small></a>
+  </nav>
+
+  <div class="clock" aria-label="40분 진행표">
+    <ol>
+      <li style="--k:var(--track)"><span class="t">0분</span><span class="n">도입</span></li>
+      <li style="--k:var(--g)"><span class="t">5분</span><span class="n">Gemini</span></li>
+      <li style="--k:var(--a)"><span class="t">17분</span><span class="n"><span class="lg">AI Studio</span><span class="sm">AI</span></span></li>
+      <li style="--k:var(--c)"><span class="t">22분</span><span class="n">Claude</span></li>
+      <li style="--k:var(--track)"><span class="t">35분</span><span class="n">마무리</span><span class="end">40분</span></li>
+    </ol>
+  </div>
+
+  <nav class="map" aria-label="노선도"><ol id="map"></ol></nav>
+</header>
+
+<div class="wrap layout">
+  <aside class="side" aria-label="노선도"><ol id="side"></ol></aside>
+  <main>
+
+    <section class="block" aria-labelledby="prep-h">
+      <div class="sign" style="--k:var(--ink);--k-on:var(--bg)"><span class="no">출발</span><h2 id="prep-h">타기 전에</h2></div>
+      <ul class="checks">
+        <li><label><input type="checkbox" id="c1" data-save="c1"><span><b>개인 구글 계정</b><small>학교 계정은 Gemini·AI Studio가 막혀 있을 수 있어요.</small></span></label></li>
+        <li><label><input type="checkbox" id="c2" data-save="c2"><span><b>Claude 무료 계정</b><small>claude.ai에 미리 로그인해 두세요.</small></span></label></li>
+        <li><label><input type="checkbox" id="c3" data-save="c3"><span><b>파일 확장명 보이기</b><small>파일 탐색기 → 보기 → 표시 → ‘파일 확장명’</small></span></label></li>
+      </ul>
+      <p class="hint" style="--k-ink:var(--muted)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2Zm-3 18a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9v1Z"/></svg><span>시간이 빠듯하면 사전 자료 폴더의 파일로 바로 다음 단계로 넘어가도 괜찮아요.</span></p>
+      <details class="fit">
+        <summary>내 수업에 맞추기 (선택)</summary>
+        <p class="muted" style="margin:6px 0 0;font-size:15px">고치면 아래 프롬프트가 함께 바뀌어요. 그대로 두면 6학년 사회, 부산 미래 뉴스로 실습해요.</p>
+        <div class="fields">
+          <label>학년·과목<input id="f-grade" data-save="grade" value="6학년 사회"></label>
+          <label>수업 주제<input id="f-topic" data-save="topic" value="지속가능한 발전"></label>
+          <label class="full">영상 내용 (G1 대본용)<textarea id="f-story" data-save="story">2056년 미래에서 온 가상 뉴스로, 지구 온난화 때문에 부산이 물에 잠기고 있다는 내용이에요.</textarea></label>
+          <label class="full">영상 형식 (C1 Claude용, 짧게)<input id="f-format" data-save="format" value="2056년 미래에서 온 뉴스 형식"></label>
+        </div>
+        <button class="linkbtn" id="reset" type="button">예시로 되돌리기</button>
+      </details>
+    </section>
+
+    <div class="line">
+
+      <!-- Gemini -->
+      <div class="seg" style="--k:var(--g);--k-ink:var(--g-ink);--k-on:var(--g-on)">
+        <i class="fillbar"></i>
+        <article class="station" id="G1" data-st="G1">
+          <i class="dot"></i>
+          <div class="sign"><span class="no">G1</span><h2>대본 만들기</h2></div>
+          <p class="say"><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>를 열어요. G1부터 G4까지는 <b>한 대화창</b>에서 이어서 입력해요.</p>
+          <div class="prompt"><div class="bar">Gemini에 붙여 넣기<button class="copy" data-copy="p1" type="button"></button></div><pre id="p1"></pre></div>
+          <p class="hint"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2Zm-3 18a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9v1Z"/></svg><span>읽어서 30초 안인지, 숫자가 한글인지, 질문으로 끝나는지 확인해요. AI가 쓴 대본은 초안이에요.</span></p>
+          <button class="arrive" type="button"><i class="box"></i>G1 도착</button>
+        </article>
+
+        <article class="station" id="G2" data-st="G2">
+          <i class="dot"></i>
+          <div class="sign"><span class="no">G2</span><h2>말투 지시문</h2></div>
+          <div class="prompt"><div class="bar">같은 대화창에 이어서<button class="copy" data-copy="p2" type="button"></button></div><pre id="p2">위 대본을 Google AI Studio TTS로 읽힐 거야. 스타일 칸에 넣을 목소리 지시문을 한두 문장으로만 써 줘.</pre></div>
+          <p class="hint"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2Zm-3 18a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9v1Z"/></svg><span>한두 문장인지 확인해요. 길면 AI 음성이 지시문까지 읽을 수 있어요.</span></p>
+          <button class="arrive" type="button"><i class="box"></i>G2 도착</button>
+        </article>
+
+        <article class="station" id="G3" data-st="G3">
+          <i class="dot"></i>
+          <div class="sign"><span class="no">G3</span><h2>배경음악</h2></div>
+          <p class="say">입력창 아래에서 <b>음악</b>을 고르고, <b>짧게</b>와 <b>연주곡</b>을 선택한 뒤 보내요.</p>
+          <div class="chips"><span class="chip">음악</span><span class="chip">짧게</span><span class="chip">연주곡</span></div>
+          <div class="prompt"><div class="bar">음악을 고른 입력창에<button class="copy" data-copy="p3" type="button"></button></div><pre id="p3">위 대본의 뉴스 영상에 깔릴 배경음악을 만들어 줘.
+내레이션을 가리지 않게 잔잔하고 일정하게.</pre></div>
+          <div class="shots"><figure class="shot"><button type="button" data-zoom><img src="img/music.webp" alt="Gemini 입력창에 프롬프트를 넣고 음악, 짧게, 연주곡을 선택한 화면" width="1000" height="281" loading="lazy"></button><figcaption><b>이렇게 고르면 돼요</b><span>음악 · 짧게 · 연주곡</span></figcaption></figure></div>
+          <div class="warn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 21h22L12 2 1 21Zm12-3h-2v-2h2v2Zm0-4h-2v-4h2v4Z"/></svg>다운로드는 영상(MP4)이 아니라 오디오만(MP3)으로</div>
+          <button class="arrive" type="button"><i class="box"></i>G3 도착 · 배경음악.mp3</button>
+        </article>
+
+        <article class="station" id="G4" data-st="G4">
+          <i class="dot"></i>
+          <div class="sign"><span class="no">G4</span><h2>자막 파일 저장</h2></div>
+          <div class="prompt"><div class="bar">같은 대화창에 이어서<button class="copy" data-copy="p4" type="button"></button></div><pre id="p4">위 대본으로 SRT 자막을 만들어 줘. 대본 한 문장을 자막 하나로.</pre></div>
+          <ol class="steps">
+            <li>나온 내용을 <b>복사</b>해 <b>메모장</b>에 붙여 넣어요.</li>
+            <li><b>파일 → 다른 이름으로 저장</b>을 눌러요.</li>
+            <li>파일 이름 <b>자막.srt</b>, 파일 형식 <b>모든 파일</b>, 인코딩 <b>UTF-8</b>로 저장해요.</li>
+          </ol>
+          <div class="shots nw">
+            <figure class="shot"><button type="button" data-zoom><img src="img/save-menu.webp" alt="메모장 파일 메뉴에서 다른 이름으로 저장을 강조한 화면" width="426" height="538" loading="lazy"></button><span class="badge" aria-hidden="true">2</span><figcaption><b>파일 → 다른 이름으로 저장</b></figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom><img src="img/save-dialog.webp" alt="저장 창에서 파일 이름 자막.srt, 파일 형식 모든 파일, 인코딩 UTF-8을 고른 화면" width="907" height="247" loading="lazy"></button><span class="badge" aria-hidden="true">3</span><figcaption><b>이름 · 형식 · 인코딩 맞추기</b><span>자막.srt · 모든 파일 · UTF-8</span></figcaption></figure>
+          </div>
+          <div class="warn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 21h22L12 2 1 21Zm12-3h-2v-2h2v2Zm0-4h-2v-4h2v4Z"/></svg>이름이 ‘자막.srt.txt’가 되면 첨부가 안 돼요</div>
+          <button class="arrive" type="button"><i class="box"></i>G4 도착 · 자막.srt</button>
+        </article>
+      </div>
+
+      <div class="xfer" style="--k:var(--a);--k-ink:var(--a-ink);--k-soft:var(--a-soft);--k-on:var(--a-on);--from:var(--g)">
+        <i class="ring"></i>
+        <h2>환승 — AI Studio로 갈아타요</h2>
+        <p>챙길 것: G1 대본, G2 말투 지시문</p>
+        <a class="go" href="https://aistudio.google.com" target="_blank" rel="noopener">AI Studio 열기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+
+      <!-- AI Studio -->
+      <div class="seg" style="--k:var(--a);--k-ink:var(--a-ink);--k-on:var(--a-on)">
+        <i class="fillbar"></i>
+        <article class="station" id="A1" data-st="A1">
+          <i class="dot"></i>
+          <div class="sign"><span class="no">A1</span><h2>모델 고르기</h2></div>
+          <p class="say">Playground 오른쪽 위 <b>모델 칸</b>을 눌러 <b>Gemini 3.8 Flash TTS</b>로 바꿔요.</p>
+          <div class="shots two">
+            <figure class="shot"><button type="button" data-zoom><img src="img/tts1.webp" alt="AI Studio 오른쪽 Run settings의 모델 칸" width="529" height="640" loading="lazy"></button><span class="badge" aria-hidden="true">1</span><figcaption><b>오른쪽 모델 칸 누르기</b><span>처음엔 다른 모델이 선택되어 있어요</span></figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom><img src="img/tts2.webp" alt="모델 목록에서 Gemini 3.8 Flash TTS를 강조한 화면" width="812" height="860" loading="lazy"></button><span class="badge" aria-hidden="true">2</span><figcaption><b>Gemini 3.8 Flash TTS 고르기</b><span>목록에서 찾아 눌러요</span></figcaption></figure>
+          </div>
+          <button class="arrive" type="button"><i class="box"></i>A1 도착</button>
+        </article>
+
+        <article class="station" id="A2" data-st="A2">
+          <i class="dot"></i>
+          <div class="sign"><span class="no">A2</span><h2>대본과 말투 넣기</h2></div>
+          <p class="say"><b>Create new dialog</b>를 누르고, 대본 칸에 G1 대본을, <b>Style</b> 칸에 G2 말투 지시문을 붙여 넣어요.</p>
+          <div class="shots two">
+            <figure class="shot"><button type="button" data-zoom><img src="img/tts3.webp" alt="Create new dialog 카드를 강조한 화면" width="1000" height="434" loading="lazy"></button><span class="badge" aria-hidden="true">3</span><figcaption><b>Create new dialog 누르기</b><span>새 대본 칸이 열려요</span></figcaption></figure>
+            <figure class="shot"><button type="button" data-zoom><img src="img/tts4.webp" alt="Style을 누르면 나오는 목소리 스타일 입력 칸을 강조한 화면" width="940" height="620" loading="lazy"></button><span class="badge" aria-hidden="true">4</span><figcaption><b>Style 맨 위 칸에 말투 지시문</b><span>Whisper 같은 예시는 고르지 않아도 돼요</span></figcaption></figure>
+          </div>
+          <button class="arrive" type="button"><i class="box"></i>A2 도착</button>
+        </article>
+
+        <article class="station" id="A3" data-st="A3">
+          <i class="dot"></i>
+          <div class="sign"><span class="no">A3</span><h2>듣고 내려받기</h2></div>
+          <p class="say">대본 칸 오른쪽 위 <b>▶</b>를 눌러 들어 보고, 마음에 들면 오디오를 내려받아요.</p>
+          <div class="shots"><figure class="shot"><button type="button" data-zoom><img src="img/tts5.webp" alt="대본이 들어간 칸과 오른쪽의 Gemini 3.8 Flash TTS 모델 표시를 강조한 화면" width="1500" height="413" loading="lazy"></button><span class="badge" aria-hidden="true">5</span><figcaption><b>대본 칸과 모델 확인 후 ▶</b><span>목소리는 Speaker 1 - Fola를 눌러 바꿀 수 있어요 (예: Charon)</span></figcaption></figure></div>
+          <p class="hint"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2Zm-3 18a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9v1Z"/></svg><span>30초를 많이 넘으면 말투 지시문에 ‘조금 더 빠르게’를 넣어 다시 만들어요.</span></p>
+          <button class="arrive" type="button"><i class="box"></i>A3 도착 · 내레이션 음성</button>
+        </article>
+      </div>
+
+      <div class="xfer" style="--k:var(--c);--k-ink:var(--c-ink);--k-soft:var(--c-soft);--k-on:var(--c-on);--from:var(--a)">
+        <i class="ring"></i>
+        <h2>환승 — Claude로 갈아타요</h2>
+        <p>승차권에 도장 세 개가 다 찍혔는지 확인해요.</p>
+        <div class="ticket">
+          <div class="main">
+            <b class="t">Claude행 승차권 · 첨부할 파일</b>
+            <ul>
+              <li data-tk="A3">내레이션 음성 <span class="from">A3</span><span class="st">미발권</span></li>
+              <li data-tk="G4">자막.srt <span class="from">G4</span><span class="st">미발권</span></li>
+              <li data-tk="G3">배경음악.mp3 <span class="from">G3</span><span class="st">미발권</span></li>
+            </ul>
+          </div>
+          <div class="stub"><div><b id="tk-n">0/3</b><span>준비된 파일</span></div></div>
+        </div>
+        <a class="go" href="https://claude.ai" target="_blank" rel="noopener">Claude 열기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+
+      <!-- Claude -->
+      <div class="seg" style="--k:var(--c);--k-ink:var(--c-ink);--k-on:var(--c-on)">
+        <i class="fillbar"></i>
+        <article class="station" id="C1" data-st="C1">
+          <i class="dot"></i>
+          <div class="sign"><span class="no">C1</span><h2>파일 3개 + 프롬프트</h2></div>
+          <p class="say">새 대화를 열고, 승차권의 파일 세 개를 첨부한 뒤 보내요.</p>
+          <div class="prompt long"><div class="bar">Claude에 붙여 넣기<button class="copy" data-copy="p5" type="button"></button></div><pre id="p5"></pre></div>
+          <p class="hint"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2Zm-3 18a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9v1Z"/></svg><span>자막 시각이 조금 달라도 괜찮아요. Claude가 음성에 맞춰 고쳐요. 만드는 데 몇 분 걸려요.</span></p>
+          <button class="arrive" type="button"><i class="box"></i>C1 도착</button>
+        </article>
+
+        <article class="station" id="C2" data-st="C2">
+          <i class="dot"></i>
+          <div class="sign"><span class="no">C2</span><h2>확인하고 내려받기</h2></div>
+          <ol class="steps">
+            <li>오른쪽 미리보기에서 <b>재생 단추</b>를 눌러 확인해요.</li>
+            <li>고칠 점은 <b>한두 번</b>, “질문 장면을 3초 더 길게”처럼 짧게 요청해요.</li>
+            <li><b>HTML 파일</b>을 내려받아 교실 컴퓨터 크롬으로 열어요.</li>
+          </ol>
+          <button class="arrive" type="button"><i class="box"></i>C2 도착</button>
+        </article>
+      </div>
+
+      <div class="terminal" id="END">
+        <i class="ring"></i>
+        <h2>종착역 · 30초 미래 뉴스</h2>
+        <p>수고하셨어요. 이제 수업에서 틀어 볼 차례예요.</p>
+        <ul>
+          <li>교실 컴퓨터가 인터넷에 연결되어 있어야 해요.</li>
+          <li>MP4가 필요하면 전체 화면으로 틀고 Win+Shift+R로 녹화해요.</li>
+          <li>‘가상의 미래 뉴스’ 표시와 수치를 한 번 더 확인해요.</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="help" aria-labelledby="help-h">
+      <h2 id="help-h">길을 잃었을 때</h2>
+      <details class="q"><summary>배경음악에 노래가 섞여요</summary><p>G3에서 ‘연주곡’을 골랐는지 확인하고 다시 만들어요.</p></details>
+      <details class="q"><summary>배경음악이 영상 파일로 받아져요</summary><p>다운로드할 때 오디오만(MP3)을 골라요.</p></details>
+      <details class="q"><summary>음성이 지시문이나 기호를 읽어요</summary><p>말투 지시문은 한두 문장으로 줄이고, 대본에 남은 괄호·기호를 지워요.</p></details>
+      <details class="q"><summary>AI Studio에서 음성이 안 만들어져요</summary><p>오른쪽 모델 칸이 Gemini 3.8 Flash TTS인지 확인해요.</p></details>
+      <details class="q"><summary>자막 파일이 첨부되지 않아요</summary><p>이름 끝이 .srt인지 확인해요. ‘자막.srt.txt’라면 이름을 고쳐요.</p></details>
+      <details class="q"><summary>영상에서 소리가 안 나요</summary><p>첫 재생은 반드시 재생 단추를 눌러야 시작돼요.</p></details>
+      <details class="q"><summary>자막이 조금 밀려요</summary><p>같은 대화에서 “세 번째 자막이 1초 늦어”처럼 알려 주면 고쳐 줘요.</p></details>
+      <p style="margin-top:18px"><button class="linkbtn" id="clear" type="button">노선 처음부터 다시 타기</button></p>
+    </section>
+  </main>
+</div>
+
+<div class="announce" id="announce" role="status" aria-live="polite">
+  <div class="wrap">
+    <div class="grp"><span class="k">이번 역</span><span class="no" id="an-no">G1</span><span class="nm" id="an-nm">대본 만들기</span></div>
+    <i class="sep"></i>
+    <div class="grp nx"><span class="k">다음 역</span><span class="nm" id="an-next">말투 지시문</span></div>
+    <button class="count" id="an-count" type="button">0 / 9</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="zoom" id="zoom" hidden><img id="zoom-img" alt=""></div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var ST = [
+    {id:"G1",nm:"대본 만들기",sh:"대본",k:"g"},{id:"G2",nm:"말투 지시문",sh:"말투",k:"g"},{id:"G3",nm:"배경음악",sh:"음악",k:"g"},{id:"G4",nm:"자막 파일 저장",sh:"자막",k:"g"},
+    {id:"A1",nm:"모델 고르기",sh:"모델",k:"a",hub:1},{id:"A2",nm:"대본과 말투 넣기",sh:"대본",k:"a"},{id:"A3",nm:"듣고 내려받기",sh:"음성",k:"a"},
+    {id:"C1",nm:"파일 3개 + 프롬프트",sh:"보내기",k:"c",hub:1},{id:"C2",nm:"확인하고 내려받기",sh:"완성",k:"c"}
+  ];
+  var TOOL = {g:"Gemini",a:"AI Studio",c:"Claude"};
+  var DEF = {grade:"6학년 사회",topic:"지속가능한 발전",story:"2056년 미래에서 온 가상 뉴스로, 지구 온난화 때문에 부산이 물에 잠기고 있다는 내용이에요.",format:"2056년 미래에서 온 뉴스 형식"};
+  var store = { get:function(k){ try{ return localStorage.getItem("mvroute:"+k); }catch(e){ return null; } }, set:function(k,v){ try{ localStorage.setItem("mvroute:"+k,v); }catch(e){} } };
+  var done = {}; try { done = JSON.parse(store.get("done") || "{}") || {}; } catch(e){ done = {}; }
+  var tokens = function(li,k){ li.style.setProperty("--k","var(--"+k+")"); li.style.setProperty("--k-ink","var(--"+k+"-ink)"); li.style.setProperty("--k-on","var(--"+k+"-on)"); };
+
+  // maps
+  var map = $("map"), side = $("side"), lastK = null;
+  ST.forEach(function(s){
+    var li = document.createElement("li"); li.dataset.id = s.id; tokens(li, s.k);
+    li.innerHTML = '<a href="#'+s.id+'" title="'+s.id+' '+s.nm+'"><span class="node">'+s.id+'</span><span class="lbl">'+s.sh+'</span></a>';
+    map.appendChild(li);
+    var si = document.createElement("li"); si.dataset.id = s.id; tokens(si, s.k); if (s.hub) si.classList.add("hub");
+    si.innerHTML = '<a href="#'+s.id+'"><i class="nd"></i><span class="id">'+s.id+'</span><span class="nm"></span></a>';
+    si.querySelector(".nm").textContent = s.nm;
+    if (s.k !== lastK){ var t = document.createElement("small"); t.className = "tool"; t.textContent = TOOL[s.k]; si.querySelector(".nm").appendChild(t); lastK = s.k; }
+    side.appendChild(si);
+  });
+  var mEnd = document.createElement("li"); mEnd.className = "end"; tokens(mEnd, "c"); mEnd.innerHTML = '<a href="#END"><span class="node" aria-hidden="true"></span><span class="lbl">종착</span></a>'; map.appendChild(mEnd);
+  var sEnd = document.createElement("li"); sEnd.className = "end"; tokens(sEnd, "c"); sEnd.innerHTML = '<a href="#END"><i class="nd"></i><span class="nm">종착 · 30초 미래 뉴스</span></a>'; side.appendChild(sEnd);
+
+  // prompts
+  var val = function(id,k){ var v = $(id).value.trim(); return v || DEF[k]; };
+  function render(){
+    var g = val("f-grade","grade"), t = val("f-topic","topic"), s = val("f-story","story"), f = val("f-format","format");
+    $("p1").textContent = g + " '" + t + "' 수업의 동기유발 영상 대본을 써 주세요.\n" + s +
+      "\n앵커 한 명이 30초 안에 전하고, 마지막은 \"지금 우리가 할 수 있는 일\"을 묻는 질문으로 끝내 주세요.\n" +
+      "AI 음성이 읽을 대본이니 지문·괄호·특수기호 없이, 숫자는 한글로, 한 줄에 한 문장씩 써 주세요.";
+    $("p5").textContent = "첨부한 내레이션 음성, 자막(SRT), 배경음악(MP3)으로\n초등 " + g +
+      " 동기유발용 모션그래픽을 HTML 파일 하나로 만들어 아티팩트로 보여 주세요.\n\n■ 내용: " + t + " — " + f + "\n" +
+      "- SRT를 보고 장면 4~6개로 구성, 마지막 장면은 학생들에게 던지는 질문을 크게 강조\n" +
+      "- 스타일은 초등학생 눈높이에서 최고 퀄리티로 자유롭게\n\n■ 타이밍과 자막\n" +
+      "- SRT는 음성보다 먼저 만든 것이라 시각이 다를 수 있음. 코드 실행으로 음성의 무음 구간을 분석해\n" +
+      "  SRT 각 자막의 시작·끝 시각을 실제 음성에 맞게 보정한 뒤 사용\n" +
+      "- 각 자막의 시작 시각에 장면·요소 전환, 자막은 화면 하단\n- 길이: 내레이션 + 1초, 16:9\n\n■ 소리\n" +
+      "- 내레이션 1.0, 배경음악 0.15(짧으면 반복), 마지막 1초 동안 배경음악을 0으로 줄임\n\n■ 규칙\n" +
+      "1. 음성과 배경음악은 코드 실행으로 base64 data URI로 HTML에 넣기(직접 타이핑 금지)\n" +
+      "2. GSAP(cdnjs), 모든 움직임은 멈춘 타임라인 하나. 매 프레임 tl.time(현재 시각), gsap.ticker.lagSmoothing(0).\n" +
+      "   현재 시각 = 내레이션 audio.currentTime, 내레이션이 끝난 뒤 1초는 경과 시간으로 계산\n" +
+      "3. 재생/일시정지(두 소리 함께), 진행 막대(끌면 두 소리 모두 같은 위치로), 전체 화면 단추. 첫 재생은 단추 클릭으로\n" +
+      "4. 글꼴: Black Han Sans(제목), Noto Sans KR(본문·자막)\n5. 코드는 base64를 빼고 400줄 이내";
+  }
+  document.querySelectorAll("[data-save]").forEach(function(el){
+    var k = el.getAttribute("data-save"), v = store.get(k);
+    if (el.type === "checkbox"){ if (v === "1") el.checked = true; el.addEventListener("change", function(){ store.set(k, el.checked ? "1" : "0"); }); }
+    else { if (v) el.value = v; el.addEventListener("input", function(){ store.set(k, el.value); render(); }); }
+  });
+  $("reset").addEventListener("click", function(){ ["grade","topic","story","format"].forEach(function(k){ $("f-"+k).value = DEF[k]; store.set(k, DEF[k]); }); render(); toast("예시로 되돌렸어요"); });
+
+  // toast and copy
+  var tt; function toast(m){ var t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(function(){ t.classList.remove("show"); }, 1700); }
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  var OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+  function selectText(el){ try { var r = document.createRange(); r.selectNodeContents(el); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch(e){} }
+  document.querySelectorAll(".copy").forEach(function(b){
+    b.innerHTML = ICON + "복사";
+    b.addEventListener("click", function(){
+      var el = $(b.dataset.copy), text = el.textContent;
+      var ok = function(){ b.classList.add("ok"); b.innerHTML = OK + "복사됨"; toast("복사했어요. 붙여 넣으세요"); setTimeout(function(){ b.classList.remove("ok"); b.innerHTML = ICON + "복사"; }, 1700); };
+      var no = function(){ selectText(el); toast("글자가 선택됐어요. Ctrl+C로 복사하세요"); };
+      try { navigator.clipboard.writeText(text).then(ok, no); } catch(e){ no(); }
+    });
+  });
+
+  // zoom
+  document.querySelectorAll("[data-zoom]").forEach(function(btn){
+    btn.addEventListener("click", function(){ var img = btn.querySelector("img"); $("zoom-img").src = img.src; $("zoom-img").alt = img.alt; $("zoom").hidden = false; });
+  });
+  $("zoom").addEventListener("click", function(){ $("zoom").hidden = true; });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") $("zoom").hidden = true; });
+
+  // stations
+  document.querySelectorAll(".station").forEach(function(st){
+    st.querySelector(".arrive").addEventListener("click", function(){
+      var id = st.dataset.st; done[id] = !done[id]; store.set("done", JSON.stringify(done)); update();
+      if (done[id]){ var i = ST.findIndex(function(s){ return s.id === id; }); var nx = ST.slice(i+1).find(function(s){ return !done[s.id]; }); toast(nx ? "다음 역은 " + nx.id + " " + nx.nm + "입니다" : "종착역에 도착했어요"); }
+    });
+  });
+  function update(){
+    var count = 0, cur = ST.findIndex(function(s){ return !done[s.id]; }), all = cur === -1;
+    ST.forEach(function(s, i){
+      var d = !!done[s.id]; if (d) count++;
+      $(s.id).classList.toggle("done", d);
+      var nx = ST[i+1], fill = d && (nx ? (!!done[nx.id] || i+1 === cur) : true);
+      [map, side].forEach(function(m){ var li = m.querySelector('[data-id="'+s.id+'"]'); li.classList.toggle("done", d); li.classList.toggle("now", !all && i === cur); li.classList.toggle("fill", fill); });
+    });
+    mEnd.classList.toggle("done", all); sEnd.classList.toggle("done", all);
+    document.querySelectorAll(".seg").forEach(function(seg){
+      var sts = seg.querySelectorAll(".station"), last = null, every = true;
+      sts.forEach(function(x){ if (x.classList.contains("done")) last = x; else every = false; });
+      seg.querySelector(".fillbar").style.height = !last ? "0px" : every ? "100%" : (last.offsetTop + 45) + "px";
+    });
+    var got = 0;
+    document.querySelectorAll(".ticket li").forEach(function(li){ var g = !!done[li.dataset.tk]; li.classList.toggle("got", g); li.querySelector(".st").textContent = g ? "발권" : "미발권"; if (g) got++; });
+    $("tk-n").textContent = got + "/3";
+    var an = $("announce"); an.classList.toggle("fin", all);
+    if (all){ $("an-no").textContent = "종착"; $("an-no").style.background = "var(--c)"; $("an-no").style.color = "var(--c-on)"; $("an-nm").textContent = "30초 미래 뉴스"; }
+    else { var c = ST[cur]; $("an-no").textContent = c.id; $("an-no").style.background = "var(--"+c.k+")"; $("an-no").style.color = "var(--"+c.k+"-on)"; $("an-nm").textContent = c.nm;
+      var nx = ST.slice(cur+1).find(function(s){ return !done[s.id]; }); $("an-next").textContent = nx ? nx.id + " " + nx.nm : "종착역"; }
+    $("an-count").textContent = count + " / " + ST.length;
+  }
+  $("an-count").addEventListener("click", function(){ var c = ST.find(function(s){ return !done[s.id]; }); location.hash = c ? c.id : "END"; });
+  $("clear").addEventListener("click", function(){ done = {}; store.set("done","{}"); update(); location.hash = "G1"; toast("처음부터 다시 타요"); });
+  window.addEventListener("resize", update);
+  render(); update();
+})();
+</script>
+</body>
+</html>
